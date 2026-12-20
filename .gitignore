@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.exemple
+cles/
+stockage/
+*.p12
+*.pem
+coverage/
+.DS_Store
+*.tsbuildinfo
