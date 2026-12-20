@@ -288,7 +288,7 @@ export function ParcoursSignature({ jeton, infos: initiales }: ParcoursSignature
       {etape === 'presentation' ? (
         <>
           <section className={`${bandeau} flex flex-col gap-2 px-6 py-6`}>
-            {/* ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign, nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Hermes → HermesSign */}
+            {/* ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign, nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Exemple → ExempleSign */}
             <span className={surtitre}>{`Signature électronique simple · ${MARQUE.nomSign}`}</span>
             <h1 className="m-0 font-heading text-2xl font-bold leading-tight">{infos.document.titre}</h1>
             <p className="m-0 text-[13px] text-[rgba(255,255,255,0.7)]">
@@ -482,7 +482,7 @@ export function ParcoursSignature({ jeton, infos: initiales }: ParcoursSignature
           </span>
           <div>
             <h1 className={`m-0 ${titre}`}>Document signé, merci !</h1>
-            {/* ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign */}
+            {/* ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign */}
             <p className={`m-0 mt-1 text-sm ${texteDoux}`}>
               « {infos.document.titre} » est signé et scellé par {MARQUE.nomSign}. Un e-mail vous a été envoyé avec le document signé en pièce jointe.
             </p>
@@ -507,7 +507,7 @@ export function ParcoursSignature({ jeton, infos: initiales }: ParcoursSignature
             <XCircle className="h-7 w-7" />
           </span>
           <h1 className={`m-0 ${titre}`}>Refus enregistré</h1>
-          {/* ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Hermes */}
+          {/* ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Exemple */}
           <p className={`m-0 text-sm ${texteDoux}`}>
             Vous avez refusé de signer « {infos.document.titre} ». Votre interlocuteur {MARQUE.nom} en est informé avec votre motif. Le processus de signature est arrêté et ce lien n’est plus actif.
           </p>
@@ -569,7 +569,7 @@ export function ParcoursSignature({ jeton, infos: initiales }: ParcoursSignature
         open={refus.ouvert}
         onClose={() => setRefus(REFUS_FERME)}
         title="Refuser de signer ce document ?"
-        // ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Hermes
+        // ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Exemple
         description={`Indiquez le motif de votre refus. Votre interlocuteur ${MARQUE.nom} en sera informé et le processus de signature sera arrêté pour tous les signataires.`}
         mobile="sheet"
         size="sm"

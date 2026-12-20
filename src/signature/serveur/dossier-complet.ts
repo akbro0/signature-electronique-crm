@@ -137,7 +137,7 @@ export async function produireDossierPreuveComplet(ex: Executeur, dossierStockag
     const doc = await lireElement(ex, 'docs', env.documentId)
     const entreprise = await lireSection(ex, 'entreprise')
     const texte = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
-    // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Hermes
+    // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Exemple
     const nomEntreprise = texte(entreprise.nom) || texte(entreprise.raison) || MARQUE.nom
     const titre = texte(doc?.data.title) || 'Document'
     const ref = numeroDe(doc?.data)

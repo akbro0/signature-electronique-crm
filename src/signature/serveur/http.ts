@@ -161,7 +161,7 @@ export function messageInactif(e: Pick<Enveloppe, 'statut' | 'expireLe'>, s?: Pi
   if (e.statut === 'signee') return 'Ce document a déjà été signé.'
   if (e.statut === 'refusee') return s?.statut === 'refuse' ? 'Vous avez refusé de signer ce document.' : `${MESSAGE_ARRET} Un signataire a refusé de signer ce document.`
   if (e.statut === 'annulee') return `${MESSAGE_ARRET} Cette demande de signature a été annulée par l'expéditeur.`
-  // ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Hermes
+  // ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Exemple
   return `Ce lien de signature a expiré. Demandez un nouvel envoi à votre interlocuteur ${MARQUE.nom}.`
 }
 
@@ -211,7 +211,7 @@ export async function envoyerCodeParEmail(e: Pick<Enveloppe, 'compteId' | 'titre
       body:
         `Bonjour,\n\nVoici votre code pour signer le document « ${e.titre}${e.ref ? ` (${e.ref})` : ''} » :\n\n${code}\n\n` +
         `Il est valable ${CODE_VALIDITE_MIN} minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.\n\n` +
-        // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+        // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
         `Signature électronique simple · ${MARQUE.nomSign}`,
       fichiers: [],
       modele: 'code',

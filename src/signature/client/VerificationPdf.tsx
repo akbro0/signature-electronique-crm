@@ -74,7 +74,7 @@ export function VerificationPdf() {
       </button>
       {resultat ? (
         <div className={`${carte} flex flex-col gap-2 p-4`} role="status" data-resultat={valide ? 'integre' : modifie ? 'modifie' : 'non-reconnu'}>
-          {/* ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom, nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign */}
+          {/* ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom, nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign */}
           {valide ? (
             <>
               <span className={`${pastilleVerte} self-start`}>

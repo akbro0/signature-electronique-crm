@@ -311,7 +311,7 @@ export async function envoyerLienSignature(
 ): Promise<string> {
   const doc = await lireElement(tx, 'docs', env.documentId)
   const entreprise = await lireSection(tx, 'entreprise')
-  // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Hermes
+  // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Exemple
   const nomEntreprise = texte(entreprise.nom) || texte(entreprise.raison) || MARQUE.nom
   const titre = texte(doc?.data.title) || 'Document'
   const ref = numeroDe(doc?.data)
@@ -381,7 +381,7 @@ export async function envoyerProgression(
 ): Promise<string> {
   const doc = await lireElement(tx, 'docs', env.documentId)
   const entreprise = await lireSection(tx, 'entreprise')
-  // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Hermes
+  // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Exemple
   const nomEntreprise = texte(entreprise.nom) || texte(entreprise.raison) || MARQUE.nom
   const titre = texte(doc?.data.title) || 'Document'
   const ref = numeroDe(doc?.data)
@@ -669,7 +669,7 @@ export async function refuserSignataire(base: BaseSync, env: Enveloppe, s: Ligne
             `Bonjour,\n\n${nom} a refusé de signer le document « ${titre}${ref ? ` (${ref})` : ''} ».\n\n` +
             `Motif : ${motif}\n${commentaire ? `Commentaire : ${commentaire}\n` : ''}\n` +
             `Le processus de signature est arrêté pour tous les signataires de ce document. Le document est marqué « refusé » dans le CRM.\n\n` +
-            // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+            // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
             `Signature électronique simple · ${MARQUE.nomSign}`,
           fichiers: [],
           modele: 'refus',

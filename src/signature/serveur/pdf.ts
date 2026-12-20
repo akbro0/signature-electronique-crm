@@ -10,7 +10,7 @@ import type { ChampSignature } from '@/signature/contrat'
 import type { Cles } from '@/signature/serveur/cles'
 import { MARQUE } from '@/marque'
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const RAISON_SCELLEMENT = `Signature électronique ${MARQUE.nomSign}`
 const TAILLE_SIGNATURE = 12_288 // octets réservés au CMS (certificat 3072 bits + autorité)
 const ENCRE = rgb(0.04, 0.09, 0.16) // #1F2937, nuit de la charte

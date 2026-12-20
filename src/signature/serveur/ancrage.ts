@@ -2,7 +2,7 @@
  * Ancrage quotidien du journal de preuve (tâche « ancrage » du worker, 23 h 30 Paris) : la tête du journal
  * (empreinte de la dernière entrée toutes enveloppes + nombre d'entrées) est signée par la clé journal, écrite dans
  * ancrages_journal (ajout seul), déposée dans le stockage sous forme de fichier texte scellé (immuable) et rangée dans
- * la Documentation du CRM (« DOSSIER_JOURNAL_PREUVE / AAAA-MM », ex. « HermesSign — Journal de preuve / 2026-11 ») — uniquement s'il y a eu des événements
+ * la Documentation du CRM (« DOSSIER_JOURNAL_PREUVE / AAAA-MM », ex. « ExempleSign — Journal de preuve / 2026-11 ») — uniquement s'il y a eu des événements
  * depuis l'ancrage précédent. Pas d'e-mail quotidien : le 1er et le 15 de chaque mois (tâche « ancrage-recap », 7 h
  * Paris), un e-mail récapitule les ancrages de la période écoulée (recapitulerAncrages, modèle 'ancrage').
  * Une troncature du journal (suppression des dernières entrées) devient ainsi détectable : l'empreinte ancrée doit
@@ -49,7 +49,7 @@ export async function dernierAncrage(ex: Executeur): Promise<Ancrage | null> {
 /** Texte du fichier d'ancrage déposé dans le stockage (lisible sans outil). */
 export function texteAncrage(a: { tete: string; nombreEntrees: number; le: Date; signature: string; cleJournalId: string; nouvellesEntrees: number; precedent: Ancrage | null }): string {
   return [
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
     `${MARQUE_SIGN} — ancrage du journal de preuve`,
     `Date : ${dateLisible(a.le.getTime())} (heure de Paris) · ${a.le.toISOString()} · horodatage : serveur ${MARQUE_SIGN} (horloge NTP)`,
     `Tête du journal (SHA-256 de la dernière entrée) : ${a.tete}`,
@@ -168,7 +168,7 @@ export async function recapitulerAncrages(base: BaseSync, options: OptionsRecap 
     const entreprise = await lireSection(tx, 'entreprise')
     const email = typeof entreprise.email === 'string' ? entreprise.email.trim() : ''
     if (!email) return { fait: false, raison: 'sans_adresse' }
-    // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Hermes
+    // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Exemple
     const nomEntreprise = (typeof entreprise.nom === 'string' && entreprise.nom.trim()) || MARQUE.nom
     const shas = liste.map((a) => a.fichierSha).filter((x): x is string => !!x)
     const tailles = new Map((shas.length ? await tx.select({ sha: fichiers.sha256, taille: fichiers.taille }).from(fichiers).where(inArray(fichiers.sha256, shas)) : []).map((f) => [f.sha, f.taille]))
@@ -182,7 +182,7 @@ export async function recapitulerAncrages(base: BaseSync, options: OptionsRecap 
       {
         cid: '',
         to: email,
-        // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+        // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
         subject: `${MARQUE_SIGN} — récapitulatif des ancrages du ${dateFr(du)} au ${dateFr(au)}`,
         body:
           `Bonjour,\n\nRécapitulatif des ancrages du journal de preuve ${MARQUE_SIGN} du ${dateFr(du)} au ${dateFr(au)} (${liste.length} ancrage(s)) :\n\n` +

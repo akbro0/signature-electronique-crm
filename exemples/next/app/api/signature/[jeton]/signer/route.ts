@@ -55,7 +55,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ jeton: string 
   } catch (err) {
     if (err instanceof ClesAbsentes || err instanceof NavigateurAbsent || err instanceof FichierAbsent || err instanceof CertificatSignataireInutilisable) {
       console.error(`[signature] signature impossible (${e.id}) : ${err.message}`)
-      // ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Hermes
+      // ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Exemple
       return erreur(503, 'signature_indisponible', `La signature est momentanément indisponible. Réessayez dans quelques minutes ou contactez votre interlocuteur ${MARQUE.nom}.`)
     }
     throw err

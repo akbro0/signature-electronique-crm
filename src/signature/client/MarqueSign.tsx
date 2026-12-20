@@ -13,12 +13,12 @@ export function MarqueSign({ taille = 'md', sombre = true }: { taille?: 'sm' | '
   const px = taille === 'lg' ? 48 : taille === 'sm' ? 28 : 36
   const texte = taille === 'lg' ? 'text-3xl' : taille === 'sm' ? 'text-lg' : 'text-2xl'
   return (
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
     <span className="inline-flex items-center gap-2.5" aria-label={MARQUE.nomSign}>
       {/* ✏️ À REMPLACER : votre logo (public/logo-a-remplacer.png, carré, 320 px) */}
       <Image src="/logo-a-remplacer.png" width={px} height={px} alt="" unoptimized className="shrink-0 rounded-full bg-white" />
       <span className={`inline-flex items-baseline gap-1.5 leading-none ${texte}`}>
-        {/* ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Hermes */}
+        {/* ✏️ À REMPLACER : nom de l'entreprise = MARQUE.nom (src/marque.ts), ex. Exemple */}
         <span className={`font-heading font-bold tracking-tight ${sombre ? 'text-white' : 'text-[#1F2937]'}`}>{MARQUE.nom}</span>
         <span className={marqueSign}>Sign</span>
       </span>

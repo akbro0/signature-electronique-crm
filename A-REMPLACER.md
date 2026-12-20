@@ -3,16 +3,15 @@
 Le code est neutre : tout ce qui portait le nom, le logo ou les coordonnées de l'entreprise d'origine a été remplacé
 par des valeurs `XXXX` et marqué ✏️ dans le code. Pour tout lister : `grep -rn "✏️" src exemples tailwind.marque.ts`.
 
-Exemple suivi ci-dessous : une entreprise **Hermes**, site **hermes.example** → outil **HermesSign**. C'est un nom
-d'exemple, sans lien avec une marque existante ; `.example` est un domaine réservé aux exemples.
+Exemple suivi ci-dessous : une entreprise **Exemple**, site **exemple.fr** → outil **ExempleSign**.
 
 ## 1. Les textes : un seul fichier, `src/marque.ts`
 
 | Valeur | Remplacer par (exemple) | Où ça apparaît |
 | --- | --- | --- |
-| `nom: 'XXXX'` | `'Hermes'` | En-têtes des pages et des e-mails, repli quand les réglages « entreprise » sont vides |
-| `nomSign: 'XXXXSign'` | `'HermesSign'` | Nom de l'outil partout : pages du signataire, e-mails, certificats imprimés, nom de l'autorité de certification, PDF signés, journal |
-| `domaine: 'XXXX.fr'` | `'hermes.example'` | Identifiant du logo dans les e-mails (`cid:logo@hermes.example`) |
+| `nom: 'XXXX'` | `'Exemple'` | En-têtes des pages et des e-mails, repli quand les réglages « entreprise » sont vides |
+| `nomSign: 'XXXXSign'` | `'ExempleSign'` | Nom de l'outil partout : pages du signataire, e-mails, certificats imprimés, nom de l'autorité de certification, PDF signés, journal |
+| `domaine: 'XXXX.fr'` | `'exemple.fr'` | Identifiant du logo dans les e-mails (`cid:logo@exemple.fr`) |
 
 Tous les endroits qui utilisent ces valeurs sont marqués ✏️ (une soixantaine, dans près de 30 fichiers). Vous n'avez
 rien à changer chez eux : ils lisent `src/marque.ts`.
@@ -59,7 +58,7 @@ styles en ligne des e-mails et des certificats. Remplacez-la si votre charte en 
 ## 5. Les adresses et la configuration
 
 Rien n'est écrit en dur : tout passe par l'environnement (`.env.exemple`).
-- `ESPACE_URL` : adresse publique des pages de signature, par exemple `https://signature.hermes.example`.
+- `ESPACE_URL` : adresse publique des pages de signature, par exemple `https://signature.exemple.fr`.
 - `CRM_URL` : votre back-office.
 - `SIGN_DIR` et `SIGN_P12_PASSWORD` : les clés (voir SECURITE.md).
 

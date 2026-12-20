@@ -7,7 +7,7 @@
 import type { ChampSignature as ChampBase, EvenementPreuve as EvenementBase } from '@/signature/contrat'
 import { MARQUE as IDENTITE } from '@/marque'
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const MARQUE_SIGN = IDENTITE.nomSign
 export const NIVEAU = `Signature électronique simple · ${MARQUE_SIGN}` as const
 export const MENTION_LEGALE =

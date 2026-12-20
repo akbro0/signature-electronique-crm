@@ -13,7 +13,7 @@ import { appliquerDansTransaction, type TxSync } from '@/branchements/moteur-crm
 import { jourParis } from '@/signature/serveur/contexte'
 import { MARQUE } from '@/marque'
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const DOSSIER_JOURNAL_PREUVE = `${MARQUE.nomSign} — Journal de preuve`
 
 /** Identifiants comme uid('lf') / uid('lb') du CRM. */

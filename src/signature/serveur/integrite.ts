@@ -100,7 +100,7 @@ export async function verifierIntegrite(base: BaseSync, dossier: string, options
           {
             cid: '',
             to: email,
-            // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign ; entreprise par défaut = MARQUE.nom
+            // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign ; entreprise par défaut = MARQUE.nom
             subject: `${MARQUE_SIGN} — ALERTE : ${ecarts.length} écart(s) d’intégrité détecté(s)`,
             body:
               `Bonjour,\n\nLa vérification d’intégrité ${MARQUE_SIGN} du ${dateLisible(maintenant)} (heure de Paris) a contrôlé ${liste.length} document(s) signé(s) et ${ancrages.verifies} ancrage(s). Écarts :\n\n` +

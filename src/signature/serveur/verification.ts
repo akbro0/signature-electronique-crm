@@ -153,7 +153,7 @@ export async function verifierPdf(octetsPdf: Buffer | Uint8Array, options: Optio
   if (keyId) {
     resultat.keyId = keyId
     resultat.signeParMarque = digestOk && signatureOk
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign (messages ci-dessous)
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign (messages ci-dessous)
     details.push(resultat.signeParMarque ? `Signé avec la clé ${MARQUE.nomSign} ${keyId}.` : `Certificat ${MARQUE.nomSign} ${keyId} présent, mais la signature n’est pas valide.`)
   } else {
     const autorite = (options.autoritesPem ?? []).map((pem) => new X509Certificate(pem)).find((ca) => emisPar(cms.signataire!, ca))

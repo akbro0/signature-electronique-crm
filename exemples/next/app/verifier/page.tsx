@@ -4,7 +4,7 @@ import { MARQUE } from '@/marque'
 import { VerificationPdf } from '@/signature/client/VerificationPdf'
 import { bandeau, surtitre } from '@/signature/client/styles'
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const metadata: Metadata = { title: `Vérifier un document · ${MARQUE.nomSign}` }
 
 /** Page publique : dépôt d'un PDF → intègre et scellé par votre clé, ou non reconnu / modifié (route /api/signature/verifier-pdf). */

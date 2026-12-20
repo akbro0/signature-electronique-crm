@@ -25,7 +25,7 @@ export function paireRsa(): { prive: forge.pki.rsa.PrivateKey; publique: forge.p
 export const numeroSerie = (): string => '01' + randomBytes(15).toString('hex') // positif, 16 octets
 
 export function attributs(cn: string, supplement: forge.pki.CertificateField[] = []): forge.pki.CertificateField[] {
-  // ✏️ À REMPLACER : organisation (O) des certificats = MARQUE.nom (src/marque.ts), ex. Hermes
+  // ✏️ À REMPLACER : organisation (O) des certificats = MARQUE.nom (src/marque.ts), ex. Exemple
   return [{ name: 'commonName', value: cn }, ...supplement, { name: 'organizationName', value: MARQUE.nom }, { name: 'countryName', value: 'FR' }]
 }
 
@@ -85,7 +85,7 @@ export function genererCleScellement(autorite: Autorite, motDePasse: string, key
     { name: 'keyUsage', digitalSignature: true, nonRepudiation: true, critical: true },
     { name: 'extKeyUsage', emailProtection: true },
     { name: 'subjectKeyIdentifier' },
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign (ASCII de préférence)
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign (ASCII de préférence)
     { name: 'nsComment', comment: `${MARQUE.nomSign} - usage : ${LIBELLE_USAGE[usage]}`.slice(0, 128) }, // ASCII, 128 caractères max (node-forge)
   ])
   cert.sign(caCle, forge.md.sha256.create())

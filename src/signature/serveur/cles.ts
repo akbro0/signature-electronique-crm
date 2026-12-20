@@ -20,7 +20,7 @@ import { MARQUE } from '@/marque'
 /** Algorithme affiché dans le dossier de preuve (sceau de hashSigned). La signature PAdES du PDF est en RSA PKCS#1 v1.5 · SHA-256. */
 export const ALG_PREUVE: DossierPreuve['alg'] = 'RSA-PSS-3072 · SHA-256'
 export const ALGORITHME_CLE = 'RSA-3072 · PAdES PKCS#1 v1.5 SHA-256 · sceau RSA-PSS SHA-256'
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign (nom commun de l'autorité de certification)
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign (nom commun de l'autorité de certification)
 export const NOM_AUTORITE = `Autorité de signature ${MARQUE.nomSign}`
 export const FICHIER_CA_CERT = 'ca.crt.pem'
 export const FICHIER_CA_CLE = 'ca.key.pem'

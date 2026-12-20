@@ -45,7 +45,7 @@ const TITRES = "Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
 const TEXTE = "Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
 const MONO = "'SFMono-Regular',Menlo,Consolas,'Courier New',monospace"
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 const MENTION = `Signature électronique simple · ${MARQUE.nomSign} — signature électronique au sens des articles 1366 et 1367 du Code civil`
 const AUTO = 'Cet e-mail a été envoyé automatiquement.'
 
@@ -169,7 +169,7 @@ function contenu(g: GabaritSignature, nomEntreprise: string): Contenu {
       return {
         surtitre: 'Journal de preuve',
         titre: 'Récapitulatif des ancrages du journal',
-        // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+        // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
         apercu: `Récapitulatif des ancrages quotidiens du journal de preuve ${MARQUE.nomSign}.`,
         blocs: [
           { t: 'p', texte: `Voici le récapitulatif des ancrages quotidiens du journal de preuve ${MARQUE.nomSign} sur la période écoulée.` },
@@ -183,7 +183,7 @@ function contenu(g: GabaritSignature, nomEntreprise: string): Contenu {
         titre: 'Vérification d’intégrité : à examiner',
         apercu: 'La vérification d’intégrité du journal de preuve signale des points à examiner.',
         blocs: [
-          // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+          // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
           { t: 'p', texte: `La vérification d’intégrité du journal de preuve ${MARQUE.nomSign} signale les points ci-dessous. Examinez-les dès que possible.` },
           { t: 'liste', ton: 'rouge', titre: 'Points relevés', lignes: g.details ?? [] },
           ...(g.bouton ? [{ t: 'bouton' } as Bloc] : []),
@@ -375,7 +375,7 @@ function pied(ent: Entreprise): string {
 <tr><td class="marque-pad marque-pied" align="center" style="padding:14px 32px 28px;font-family:${TEXTE};font-size:11px;line-height:1.6;color:${GRIS};text-align:center">${e(MENTION)}<br>${e(AUTO)}</td></tr>`
 }
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign.
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign.
 // L'en-tête l'affiche en deux couleurs : MARQUE.nom en blanc, la suite (« Sign ») en cyan.
 const SUFFIXE_SIGN = MARQUE.nomSign.startsWith(MARQUE.nom) ? MARQUE.nomSign.slice(MARQUE.nom.length) : ''
 const DEBUT_SIGN = SUFFIXE_SIGN ? MARQUE.nom : MARQUE.nomSign
@@ -403,7 +403,7 @@ export function rendreGabaritSignature(g: GabaritSignature, entreprise: Entrepri
   const c = contenu(g, nom)
   const salutation = txt(g.destinataire) ? `Bonjour ${txt(g.destinataire)},` : 'Bonjour,'
   const corps = c.blocs.map((b) => rendreBloc(b, g)).join('\n')
-  // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+  // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
   const signe = POUR_ENTREPRISE.includes(g.modele) ? MARQUE.nomSign : nom
   const html = `<!doctype html>
 <html lang="fr" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -436,7 +436,7 @@ ${pied(entreprise)}
 
 /* ───────────── Rendu texte ───────────── */
 function texteGabarit(g: GabaritSignature, c: Contenu, salutation: string, nom: string, ent: Entreprise): string {
-  // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+  // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
   const out: string[] = [`${MARQUE.nomSign} — Signature électronique simple`, '', c.titre.toUpperCase(), '', salutation, '']
   for (const b of c.blocs) {
     switch (b.t) {

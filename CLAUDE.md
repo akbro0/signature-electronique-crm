@@ -14,7 +14,7 @@ README.md, BRANCHEMENTS.md, A-REMPLACER.md, SECURITE.md, VALEUR-JURIDIQUE.md.
   - Chaque fichier explique en tête ce qu'il fait et ce qu'il faut remplacer.
   - L'implémentation de référence fonctionne : remplace-la seulement par l'équivalent dans le CRM de l'utilisateur.
 - **`src/marque.ts`**, **`tailwind.marque.ts`**, **`public/logo-a-remplacer.*`** : l'identité, marquée ✏️.
-  - Valeurs `XXXX` à remplacer, par exemple Hermes → `HermesSign`.
+  - Valeurs `XXXX` à remplacer, par exemple Exemple → `ExempleSign`.
   - `grep -rn "✏️" .` liste tout ce qu'il faut faire.
 - **`exemples/`** : routes Next.js, pages et tâches de fond telles qu'elles tournaient dans le CRM d'origine.
   - À recopier et adapter dans l'application de l'utilisateur.

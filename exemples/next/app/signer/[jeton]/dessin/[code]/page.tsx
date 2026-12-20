@@ -13,7 +13,7 @@ import { lireLienSignataire, MESSAGE_DEJA_SIGNE, MESSAGE_PAS_SON_TOUR, messageIn
 import { COOKIE_TELEPHONE, depotsDuJeton, etatSessionTelephone, idDessin, lireCookieTelephone, lireImageDessin, messageJetonDessin } from '@/signature/serveur/qr'
 import { dossierStockage } from '@/branchements/stockage'
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const metadata: Metadata = { title: `Remplir mes encadrés · ${MARQUE.nomSign}` }
 export const dynamic = 'force-dynamic'
 

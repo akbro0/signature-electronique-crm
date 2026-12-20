@@ -11,7 +11,7 @@ import { ParcoursSignature } from '@/signature/client/ParcoursSignature'
 import { boutonPrincipal, carte, cartePointillee, texteDoux, titre } from '@/signature/client/styles'
 import { urlSigne, type InfosSignature } from '@/signature/client/api'
 
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const metadata: Metadata = { title: `Signer un document · ${MARQUE.nomSign}` }
 export const dynamic = 'force-dynamic'
 
@@ -32,7 +32,7 @@ async function expediteur(): Promise<InfosSignature['expediteur']> {
 }
 
 /** Nom de l'entreprise affiché au signataire (« votre interlocuteur … ») : réglages du CRM, repli MARQUE.nom. */
-// ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Hermes
+// ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Exemple
 const nomEntreprise = async () => (await expediteur()).nom
 
 function Explication({ titreTexte = 'Lien de signature indisponible', texte, icone = 'lien', enfants }: { titreTexte?: string; texte: string; icone?: 'lien' | 'arret' | 'attente'; enfants?: React.ReactNode }) {

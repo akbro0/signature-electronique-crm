@@ -20,7 +20,7 @@ import type { Contexte, Executeur } from '@/signature/serveur/types'
 import { MARQUE } from '@/marque'
 
 export const VALIDITE_CERTIFICAT_SIGNATAIRE_MS = 3_600_000
-// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+// ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
 export const MENTION_CERTIFICAT_PERSONNEL = `Certificat personnel délivré par ${MARQUE.nomSign} après identification par e-mail et code à usage unique`
 
 export type DemandeCertificatSignataire = { signataireId: string; nom: string; email: string; enveloppeId: string }
@@ -58,7 +58,7 @@ export class CertificatSignataireInutilisable extends Error {
   }
 }
 
-// ✏️ À REMPLACER : organisation (O) des certificats = MARQUE.nom (src/marque.ts), ex. Hermes
+// ✏️ À REMPLACER : organisation (O) des certificats = MARQUE.nom (src/marque.ts), ex. Exemple
 const sujetDe = (nom: string, email: string) => `CN=${nom}, emailAddress=${email}, O=${MARQUE.nom}, C=FR`
 
 /**
@@ -91,7 +91,7 @@ export async function delivrerCertificatSignataire(demande: DemandeCertificatSig
     { name: 'subjectAltName', altNames: [{ type: 1, value: email }] },
     { name: 'subjectKeyIdentifier' },
     // ASCII et 128 caractères max (node-forge) ; le signataire est identifié par le journal et la table signataires.
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
     { name: 'nsComment', comment: `${MARQUE.nomSign} - certificat personnel a usage unique - usage : ${usage}`.slice(0, 128) },
   ])
   cert.sign(caCle, forge.md.sha256.create())

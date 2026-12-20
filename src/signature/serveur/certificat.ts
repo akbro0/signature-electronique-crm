@@ -65,7 +65,7 @@ export function htmlPageCertificat(d: DonneesPageCertificat): string {
     ligne('Clé de scellement', d.keyId) +
     `</table>` +
     `<div style="margin-top:16px;padding:10px 12px;border:1px solid ${BORD};border-radius:8px;font-size:11px;line-height:1.5">` +
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign ; entreprise par défaut = MARQUE.nom
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign ; entreprise par défaut = MARQUE.nom
     `${e(NIVEAU)}. ${e(MENTION_LEGALE)} Consentement explicite recueilli, document scellé (PAdES, certificat ${e(MARQUE_SIGN)}) et horodaté par le serveur ${e(MARQUE_SIGN)} (horloge NTP) de ${e(d.entreprise) || e(MARQUE.nom)}. ` +
     `Le dossier de preuve complet (journal chaîné, empreintes, certificat) est conservé par ${e(d.entreprise) || e(MARQUE.nom)} et peut être vérifié sans tiers.</div>`
   return feuille('Certificat de signature', `Preuve ${d.preuveId}`, corps)

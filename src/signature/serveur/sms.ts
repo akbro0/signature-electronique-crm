@@ -104,7 +104,7 @@ export async function creerCodeSms(ex: Executeur, d: DemandeCodeSms, maintenant 
   const expireLe = new Date(maintenant + SMS_CODE_VALIDITE_MIN * 60_000)
   await ex.insert(codesSms).values({ id, signataireId: d.signataireId, numero: numero.e164, hash: hacher(id, code), expireLe, fournisseur: fournisseur.nom, creeLe: new Date(maintenant) })
   try {
-    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign
+    // ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign
     await fournisseur.envoyer({ vers: numero.e164, texte: `${MARQUE.nomSign} — votre code de signature : ${code} (valable ${SMS_CODE_VALIDITE_MIN} min). Ne le communiquez à personne.` })
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)

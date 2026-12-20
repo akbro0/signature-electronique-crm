@@ -163,7 +163,7 @@ export function TelephoneEncadres({ jeton, code, ouverte, valeursInitiales, info
       <StylesEncadres />
       <EnteteRestants compteurs={compteurs} couleur={couleur} onAller={montrer} />
       <section className={`${carte} flex flex-col gap-3 p-4`}>
-        {/* ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Hermes → HermesSign */}
+        {/* ✏️ À REMPLACER : nom de l'outil = MARQUE.nomSign (src/marque.ts), ex. Exemple → ExempleSign */}
         <span className={surtitre}>{`Signature électronique simple · ${MARQUE.nomSign}`}</span>
         <h1 className={`m-0 ${titre}`}>Signez de manière manuscrite sur votre téléphone</h1>
         <p className={`m-0 text-[13px] ${texteDoux}`}>

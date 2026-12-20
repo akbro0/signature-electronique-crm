@@ -140,7 +140,7 @@ export async function scellerEnveloppe(tx: TxSync, dossier: string, d: DonneesSc
   const doc = await lireElement(tx, 'docs', env.documentId)
   const contact = await lireElement(tx, 'contacts', env.compteId)
   const entreprise = await lireSection(tx, 'entreprise')
-  // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Hermes
+  // ✏️ À REMPLACER : nom de l'entreprise par défaut = MARQUE.nom (src/marque.ts), ex. Exemple
   const nomEntreprise = texte(entreprise.nom).trim() || texte(entreprise.raison).trim() || MARQUE.nom
   const titre = texte(doc?.data.title) || 'Document'
   const ref = numeroDe(doc?.data)
